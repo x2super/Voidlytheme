@@ -11,6 +11,7 @@ import SearchModal from '@/components/dashboard/search/SearchModal';
 import useEventListener from '@/plugins/useEventListener';
 import { DesktopSidebar, Sidebar, SidebarLink, SidebarLinkItem } from '@/components/ui/Sidebar';
 import { LiquidGlassTabBar, LiquidGlassTabItem } from '@/components/ui/LiquidGlassTabBar';
+import PterodactylLogo from '@/assets/images/pterodactyl.svg';
 
 export interface NavigationBarProps {
     sectionLinks?: SidebarLinkItem[];
@@ -205,7 +206,7 @@ export default ({ sectionLinks }: NavigationBarProps) => {
 
             <Sidebar open={open} setOpen={setOpen}>
                 <DesktopSidebar className={'justify-between gap-4'}>
-                    <div className={'flex flex-col flex-1 overflow-y-auto overflow-x-hidden'}>
+                    <div className={'no-scrollbar flex flex-col flex-1 overflow-y-auto overflow-x-hidden'}>
                         <Link
                             to={'/'}
                             title={'Back to Home'}
@@ -214,7 +215,7 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                             }
                         >
                             <img
-                                src={'/assets/svgs/pterodactyl.svg'}
+                                src={PterodactylLogo}
                                 alt={name}
                                 className={'h-7 w-7 flex-shrink-0 object-contain'}
                             />
@@ -269,7 +270,7 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                         className={'flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 text-white text-sm font-semibold whitespace-nowrap no-underline flex-shrink-0'}
                     >
                         <img
-                            src={'/assets/svgs/pterodactyl.svg'}
+                            src={PterodactylLogo}
                             alt={name}
                             className={'h-5 w-5 flex-shrink-0 object-contain'}
                         />
