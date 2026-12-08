@@ -213,7 +213,11 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                                 'font-normal flex items-center gap-3 text-sm text-white py-2 px-2 rounded-xl hover:bg-white/10 transition-colors no-underline relative z-20'
                             }
                         >
-                            <div className={'h-6 w-6 bg-white rounded-br-lg rounded-tr-sm rounded-tl-lg rounded-bl-sm flex-shrink-0'} />
+                            <img
+                                src={'/assets/svgs/pterodactyl.svg'}
+                                alt={name}
+                                className={'h-7 w-7 flex-shrink-0 object-contain'}
+                            />
                             {open && (
                                 <motion.span
                                     initial={{ opacity: 0 }}
@@ -264,7 +268,11 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                         to={'/'}
                         className={'flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 text-white text-sm font-semibold whitespace-nowrap no-underline flex-shrink-0'}
                     >
-                        <span className={'h-4 w-4 bg-white rounded-br-md rounded-tr-sm rounded-tl-md rounded-bl-sm inline-block'} />
+                        <img
+                            src={'/assets/svgs/pterodactyl.svg'}
+                            alt={name}
+                            className={'h-5 w-5 flex-shrink-0 object-contain'}
+                        />
                         {name}
                     </Link>
                     {sectionLinks.map((item) =>
