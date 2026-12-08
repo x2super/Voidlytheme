@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import classNames from 'classnames';
+import PterodactylLogo from '@/assets/images/pterodactyl.svg';
 
 const MailIcon: React.FC<{ className?: string }> = ({ className }) => (
     <svg
@@ -117,9 +118,8 @@ export const SignInCard: React.FC<SignInCardProps> = ({
     const [focusedInput, setFocusedInput] = useState<'username' | 'password' | null>(null);
     const [rememberMe, setRememberMe] = useState(false);
 
-    const initialLetter = (siteName || 'K').trim().charAt(0).toUpperCase();
-
     return (
+        <>
         <div className={'min-h-screen w-full bg-transparent relative overflow-hidden flex flex-col items-center justify-center px-4 py-8'}>
             <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -246,11 +246,13 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                     initial={{ scale: 0.5, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ type: 'spring', duration: 0.8 }}
-                                    className={'mx-auto w-10 h-10 rounded-full border border-white/10 flex items-center justify-center relative overflow-hidden'}
+                                    className={'mx-auto w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center relative overflow-hidden'}
                                 >
-                                    <span className={'text-lg font-bold bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70'}>
-                                        {initialLetter}
-                                    </span>
+                                    <img
+                                        src={PterodactylLogo}
+                                        alt={siteName}
+                                        className={'w-8 h-8 object-contain relative z-10'}
+                                    />
                                     <div className={'absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-50'} />
                                 </motion.div>
 
@@ -401,8 +403,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                     </div>
                                 </div>
 
-                                {recaptcha}
-
                                 <motion.button
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
@@ -454,6 +454,8 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                 </p>
             </motion.div>
         </div>
+        {recaptcha}
+        </>
     );
 };
 
