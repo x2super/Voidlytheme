@@ -15,12 +15,6 @@ class ServerExpirationService
     ) {
     }
 
-    /**
-     * Set or clear a server's rental expiration date.
-     * Automatically unsuspends the server if it was auto-suspended and the new expiry is in the future (or cleared).
-     *
-     * @throws \Throwable
-     */
     public function setExpiration(Server $server, ?CarbonInterface $expiresAt): Server
     {
         $wasAutoSuspended = !is_null($server->auto_suspended_at);
@@ -38,12 +32,6 @@ class ServerExpirationService
         return $server->refresh();
     }
 
-    /**
-     * Renew a server rental by adding the specified number of days.
-     * Extends from the current expiration date if still in the future, otherwise from now.
-     *
-     * @throws \Throwable
-     */
     public function renew(Server $server, int $days): Server
     {
         $days = max(1, $days);
@@ -54,13 +42,6 @@ class ServerExpirationService
         return $this->setExpiration($server, $base->addDays($days));
     }
 
-    /**
-     * Enforce expiration lifecycle for all servers with an expires_at timestamp:
-     * 1. Suspend servers past their 12-hour grace period (expires_at + 12h).
-     * 2. Delete suspended servers that were not renewed within 15 days after suspension.
-     *
-     * @return array{suspended: int, deleted: int, errors: int}
-     */
     public function processExpiredServers(): array
     {
         $now = Carbon::now();
@@ -69,7 +50,6 @@ class ServerExpirationService
         $deletedCount = 0;
         $errorCount = 0;
 
-        // Phase 1: Suspend active servers past the 12-hour grace period.
         $toSuspend = Server::query()
             ->whereNotNull('expires_at')
             ->where('expires_at', '<=', $suspendCutoff)
@@ -95,7 +75,6 @@ class ServerExpirationService
             }
         }
 
-        // Phase 2: Delete suspended expired servers that have passed the 15-day renewal window.
         $toCheckDelete = Server::query()
             ->whereNotNull('expires_at')
             ->where('status', Server::STATUS_SUSPENDED)

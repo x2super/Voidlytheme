@@ -1,7 +1,3 @@
-/*
-This file is part of Voidlytheme.
-*/
-
 :root {
     --color-primary: #212121;
     --color-secondary: #3a3636;
@@ -57,7 +53,6 @@ This file is part of Voidlytheme.
     display: none;
 }
 
-/* Sidebar links */
 .sidebar a {
     display: flex;
     align-items: center;
@@ -81,7 +76,6 @@ This file is part of Voidlytheme.
     color: #ffffff;
 }
 
-/* Active/current link */
 .sidebar .active > .icon {
     background-color: var(--button-color-active);
     color: white;
@@ -106,7 +100,6 @@ This file is part of Voidlytheme.
     align-items: center;
 }
 
-/* Links on mouse-over */
 .sidebar a:hover:not(.active) > .icon {
     background-color: var(--sidebar-button-color-hover);
     color: #ffffff;

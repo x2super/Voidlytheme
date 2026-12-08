@@ -119,7 +119,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 className
             )}
         >
-            {/* Address */}
             <CopyOnClick text={allocation}>
                 <div className={'flex items-center justify-between gap-2 px-4 py-3 cursor-pointer hover:bg-white/[0.03] transition-colors'}>
                     <span className={'text-neutral-400'}>Address</span>
@@ -127,7 +126,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 </div>
             </CopyOnClick>
 
-            {/* Uptime */}
             <div className={'flex items-center justify-between gap-2 px-4 py-3'}>
                 <span className={'text-neutral-400'}>Uptime</span>
                 <span className={'font-medium text-neutral-100'}>
@@ -141,7 +139,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 </span>
             </div>
 
-            {/* Rental Expiration */}
             {expiration.phase !== 'none' && (
                 <div className={'flex items-center justify-between gap-2 px-4 py-3'} title={expiration.detailText}>
                     <span className={'text-neutral-400'}>Rental</span>
@@ -162,7 +159,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 </div>
             )}
 
-            {/* CPU */}
             <div className={'px-4 py-3'}>
                 <div className={'flex items-center justify-between gap-2'}>
                     <span className={'text-neutral-400'}>CPU</span>
@@ -174,7 +170,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 <MiniBar percent={cpuPct} />
             </div>
 
-            {/* Memory */}
             <div className={'px-4 py-3'}>
                 <div className={'flex items-center justify-between gap-2'}>
                     <span className={'text-neutral-400'}>Memory</span>
@@ -186,7 +181,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 <MiniBar percent={memPct} />
             </div>
 
-            {/* Disk */}
             <div className={'px-4 py-3'}>
                 <div className={'flex items-center justify-between gap-2'}>
                     <span className={'text-neutral-400'}>Disk</span>
@@ -198,7 +192,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 <MiniBar percent={diskPct} />
             </div>
 
-            {/* Network */}
             <div className={'flex items-center justify-between gap-2 px-4 py-3'}>
                 <span className={'text-neutral-400'}>Network</span>
                 <span className={'font-medium text-neutral-100 text-right truncate'}>
@@ -208,7 +201,6 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
                 </span>
             </div>
 
-            {/* CPU Sparkline */}
             <div className={'px-4 py-3'}>
                 <p className={'text-neutral-400 text-xs'}>CPU, last 5 minutes</p>
                 <CpuSparkline values={cpuHistory} max={limits.cpu || 100} />

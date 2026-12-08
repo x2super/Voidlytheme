@@ -431,7 +431,6 @@ export function LiquidGlassTabBar({
                     'relative flex h-[64px] w-full cursor-grab touch-none items-center rounded-full px-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] active:cursor-grabbing'
                 }
             >
-                {/* Base Liquid Glass shell (ultra-clear dark glass) */}
                 <div
                     aria-hidden={'true'}
                     className={'pointer-events-none absolute inset-0 overflow-hidden rounded-full'}
@@ -462,7 +461,6 @@ export function LiquidGlassTabBar({
                     />
                 </div>
 
-                {/* Base icons layer */}
                 <div ref={baseLayerRef} className={'pointer-events-none absolute inset-0 z-10 flex items-center px-[5px]'}>
                     <div
                         className={'grid h-full w-full items-center'}
@@ -484,7 +482,6 @@ export function LiquidGlassTabBar({
                     </div>
                 </div>
 
-                {/* Liquid Glass Lens */}
                 <div
                     ref={lensRef}
                     aria-hidden={'true'}

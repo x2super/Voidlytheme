@@ -203,11 +203,9 @@ export default ({ sectionLinks }: NavigationBarProps) => {
             <SpinnerOverlay visible={isLoggingOut} />
             {searchVisible && <SearchModal appear visible={searchVisible} onDismissed={() => setSearchVisible(false)} />}
 
-            {/* Single unified Desktop hover-expand Sidebar (md and up) */}
             <Sidebar open={open} setOpen={setOpen}>
                 <DesktopSidebar className={'justify-between gap-4'}>
                     <div className={'flex flex-col flex-1 overflow-y-auto overflow-x-hidden'}>
-                        {/* Brand logo button — always navigates to home Dashboard (/) */}
                         <Link
                             to={'/'}
                             title={'Back to Home'}
@@ -260,7 +258,6 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                 </DesktopSidebar>
             </Sidebar>
 
-            {/* Mobile horizontal sub-navigation strip when on Account or Server pages */}
             {hasSectionLinks && sectionLinks && (
                 <div className={'no-scrollbar sticky top-0 z-30 flex items-center gap-2 overflow-x-auto bg-black/70 backdrop-blur-xl border-b border-white/10 px-3 py-3 md:hidden'}>
                     <Link
@@ -298,7 +295,6 @@ export default ({ sectionLinks }: NavigationBarProps) => {
                 </div>
             )}
 
-            {/* Mobile Liquid Glass bottom Tab Bar (below md) */}
             <div className={'fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4 md:hidden pointer-events-none'}>
                 <div className={'pointer-events-auto w-full max-w-[450px] flex justify-center'}>
                     <LiquidGlassTabBar

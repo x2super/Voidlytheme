@@ -131,7 +131,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
 
                 <div className={'relative'}>
                     <div className={'relative group'}>
-                        {/* Card glow effect */}
                         <motion.div
                             className={'absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700 pointer-events-none'}
                             animate={{
@@ -150,7 +149,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                             }}
                         />
 
-                        {/* Traveling light beam effect */}
                         <div className={'absolute -inset-[1px] rounded-2xl overflow-hidden pointer-events-none'}>
                             <motion.div
                                 className={'absolute top-0 left-0 h-[3px] w-[50%] bg-gradient-to-r from-transparent via-white to-transparent opacity-70'}
@@ -209,7 +207,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                 }}
                             />
 
-                            {/* Subtle corner glow spots */}
                             <motion.div
                                 className={'absolute top-0 left-0 h-[5px] w-[5px] rounded-full bg-white/40 blur-[1px]'}
                                 animate={{ opacity: [0.2, 0.4, 0.2] }}
@@ -232,10 +229,8 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                             />
                         </div>
 
-                        {/* Card border glow */}
                         <div className={'absolute -inset-[0.5px] rounded-2xl bg-gradient-to-r from-white/5 via-white/10 to-white/5 opacity-0 group-hover:opacity-70 transition-opacity duration-500 pointer-events-none'} />
 
-                        {/* Glass card background */}
                         <div className={'relative bg-black/40 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-2xl overflow-hidden'}>
                             <div
                                 className={'absolute inset-0 opacity-[0.03] pointer-events-none'}
@@ -246,7 +241,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                 }}
                             />
 
-                            {/* Logo and header */}
                             <div className={'relative z-10 text-center space-y-1 mb-5'}>
                                 <motion.div
                                     initial={{ scale: 0.5, opacity: 0 }}
@@ -279,10 +273,8 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                 </motion.p>
                             </div>
 
-                            {/* Login form */}
                             <form onSubmit={onSubmit} className={'relative z-10 space-y-4'}>
                                 <div className={'space-y-3'}>
-                                    {/* Username or Email input */}
                                     <motion.div
                                         className={classNames('relative', focusedInput === 'username' && 'z-10')}
                                         whileHover={{ scale: 1.01 }}
@@ -313,7 +305,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                         {usernameError && <p className={'mt-1 text-xs text-red-400'}>{usernameError}</p>}
                                     </motion.div>
 
-                                    {/* Password input */}
                                     <motion.div
                                         className={classNames('relative', focusedInput === 'password' && 'z-10')}
                                         whileHover={{ scale: 1.01 }}
@@ -357,7 +348,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
                                     </motion.div>
                                 </div>
 
-                                {/* Remember me & Forgot password */}
                                 <div className={'flex items-center justify-between pt-1'}>
                                     <div className={'flex items-center space-x-2'}>
                                         <div className={'relative flex items-center'}>
@@ -413,7 +403,6 @@ export const SignInCard: React.FC<SignInCardProps> = ({
 
                                 {recaptcha}
 
-                                {/* Sign in button */}
                                 <motion.button
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}

@@ -18,11 +18,6 @@ class ServerExpirationController extends Controller
     ) {
     }
 
-    /**
-     * Update a server's expiration date, clear it, or renew by a number of days.
-     *
-     * @throws \Throwable
-     */
     public function update(Request $request, Server $server): RedirectResponse
     {
         $validated = $request->validate([
