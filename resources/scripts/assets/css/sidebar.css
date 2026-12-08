@@ -1,0 +1,198 @@
+/*
+This file is part of Voidlytheme.
+*/
+
+:root {
+    --color-primary: #212121;
+    --color-secondary: #3a3636;
+    --color-tertiary: rgba(15, 15, 22, 0.72);
+    --color-quaternary: #757575;
+    --color-quinary: #9e9e9e;
+    --button-color: rgba(255, 255, 255, 0.06);
+    --button-color-hover: rgba(255, 255, 255, 0.12);
+    --button-color-active: #7c3aed;
+    --button-color-disabled: #757575;
+    --button-color-text: #a1a1aa;
+    --text-main: #ffffff;
+    --text-secondary: #ffffff;
+    --text-tertiary: #ffffff;
+    --background-color: #000000;
+    --invert: 1000;
+    --sidebar-button-color: #e4e4e7;
+    --sidebar-button-color-hover: rgba(124, 58, 237, 0.2);
+    --card-bg: #353535;
+    --sidebar-size: 220px;
+}
+
+.nav-bar {
+    display: none;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 68px;
+    margin: 0;
+    padding: 16px 8px;
+    width: var(--sidebar-size);
+    background-color: var(--color-tertiary);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-y: auto;
+    z-index: 30;
+    height: 100vh;
+}
+
+.content-container {
+    margin-left: calc(var(--sidebar-size) + 28px);
+    margin-right: 28px;
+}
+
+.content-dashboard {
+    max-width: 1200px;
+}
+
+.navbar-button {
+    display: none;
+}
+
+/* Sidebar links */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: var(--sidebar-button-color);
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+.sidebar a.active {
+    background-color: rgba(124, 58, 237, 0.18);
+    color: #ffffff;
+}
+
+/* Active/current link */
+.sidebar .active > .icon {
+    background-color: var(--button-color-active);
+    color: white;
+}
+
+.icon {
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    text-align: center;
+    background-color: var(--button-color);
+    color: var(--button-color-text);
+    margin-right: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar > a > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Links on mouse-over */
+.sidebar a:hover:not(.active) > .icon {
+    background-color: var(--sidebar-button-color-hover);
+    color: #ffffff;
+}
+
+div.content {
+    margin-left: var(--sidebar-size);
+    padding: 1px 16px;
+}
+
+@media screen and (max-width: 1150px) {
+    .sidebar {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        padding: 10px 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 30;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        margin-bottom: 0;
+        padding: 8px 12px;
+        flex-shrink: 0;
+    }
+
+    .icon {
+        width: 28px;
+        height: 28px;
+        margin-right: 8px;
+    }
+
+    .content-container {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    div.content {
+        margin-left: 0;
+        padding: 1px 16px;
+    }
+}
+
+.avatar {
+    margin: 10px;
+    width: 200px;
+    height: 200px;
+    border-radius: 5%;
+}
+
+.smallAvatar {
+    width: 70px;
+    border-radius: 50%;
+}
+
+.nav-bar > * {
+    margin: 10px;
+}
+
+.left {
+    margin-left: auto;
+}
+
+.openMenu {
+    font-size: 50px;
+}
+
+.openMenu:hover {
+    cursor: pointer;
+}
+
+.topbar {
+    position: sticky;
+    margin-top: 0 !important;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    height: 3.5rem;
+    overflow-y: hidden;
+}

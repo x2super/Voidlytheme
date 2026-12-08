@@ -1,0 +1,58 @@
+.stat_block {
+    @apply flex items-center rounded-xl shadow-lg relative overflow-hidden;
+    @apply col-span-3 md:col-span-2 lg:col-span-6;
+    @apply px-3.5 py-2.5 md:p-3.5;
+
+    & > .status_bar {
+        @apply w-1 h-full absolute left-0 top-0 rounded-l-xl sm:hidden;
+    }
+
+    & > .icon {
+        @apply hidden flex-shrink-0 items-center justify-center rounded-lg w-10 h-10;
+        @apply transition-all duration-200;
+        @apply sm:flex sm:mr-3;
+
+        & > svg {
+            @apply w-5 h-5 m-auto;
+        }
+    }
+}
+
+.terminal {
+    @apply flex flex-col w-full rounded-lg overflow-hidden border border-white/10 bg-[#0c0c10]/90 backdrop-blur-xl shadow-xl;
+
+    & .overflows_container {
+        @apply w-full;
+    }
+
+    & > .container {
+        @apply p-3 bg-transparent min-h-[26rem] flex-1 font-mono text-sm;
+
+        & #terminal {
+            @apply h-full;
+
+            &::-webkit-scrollbar-track {
+                @apply w-2;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                @apply bg-white/15 rounded-full;
+            }
+        }
+    }
+
+    & .command_icon {
+        @apply flex items-center top-0 left-0 absolute z-10 select-none h-full px-3.5 transition-colors duration-150;
+    }
+
+    & .command_input {
+        @apply relative bg-[#0a0a0d]/80 text-neutral-100 placeholder-neutral-500 pl-9 pr-4 py-2.5 w-full font-mono text-xs;
+        @apply focus:ring-0 outline-none focus-visible:outline-none;
+        @apply border-0 border-t border-white/[0.08] transition-colors duration-150;
+        @apply focus:bg-white/[0.04];
+    }
+}
+
+.chart_container {
+    @apply rounded-lg shadow-xl relative overflow-hidden;
+}
