@@ -12,10 +12,10 @@ export default () => {
     const location = useLocation();
     const { path } = useRouteMatch();
 
-    const isLoginRoute = location.pathname === `${path}/login`;
+    const isFullScreenAuth = location.pathname === `${path}/login` || location.pathname === `${path}/password`;
 
     return (
-        <div className={isLoginRoute ? '' : 'pt-8 xl:pt-32'}>
+        <div className={isFullScreenAuth ? '' : 'pt-8 xl:pt-32'}>
             <Switch location={location}>
                 <Route path={`${path}/login`} component={LoginContainer} exact />
                 <Route path={`${path}/login/checkpoint`} component={LoginCheckpointContainer} />

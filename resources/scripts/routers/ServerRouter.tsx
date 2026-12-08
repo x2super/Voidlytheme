@@ -67,7 +67,7 @@ export default () => {
             return undefined;
         }
 
-        const hasPermission = (perm?: string | string[]) => {
+        const hasPermission = (perm?: string | string[] | null) => {
             if (!perm || permissions.includes('*')) return true;
             const list = Array.isArray(perm) ? perm : [perm];
             return list.some((p) => permissions.includes(p));
